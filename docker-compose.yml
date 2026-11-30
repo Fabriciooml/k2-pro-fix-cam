@@ -1,0 +1,11 @@
+services:
+  k2-camera:
+    image: ghcr.io/fabriciooml/k2-pro-fix-cam:latest
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    # The container only needs outbound access to the printer (HTTP, WebSocket and UDP
+    # for WebRTC), which works with Docker's default bridge network. If your setup
+    # blocks it, replace `ports` with `network_mode: host`.

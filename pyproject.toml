@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "k2-pro-fix-cam"
+version = "0.1.0"
+description = "Serve the Creality K2 Pro camera as MJPEG + JPEG snapshot endpoints"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+dependencies = [
+    "python-components>=0.4,<0.5",
+    "fastapi-component>=0.3",
+    "prometheus-component",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "aiortc>=1.9",
+    "av>=12",
+    "httpx>=0.27",
+    "websockets>=13",
+    "pydantic-settings>=2.4",
+    "pillow>=10",
+]
+
+[tool.uv.sources]
+prometheus-component = { git = "https://github.com/lucassant95/prometheus-component", rev = "c0f68d50eb6bada6994e7681e5cc14cd372193c6" }
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/k2_pro_fix_cam"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008"]  # FastAPI Depends() in defaults
